@@ -1,0 +1,18 @@
+Repository target architecture
+
+├── README.md
+├── hardware/
+│   ├── firmware/firmware.ino
+│   └── circuit_diagram.svg
+├── model/
+│   ├── dataset/sample_sensor_data.csv
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── predict.py
+│   ├── requirements.txt
+│   ├── mlp/saved_model.h5
+│   └── dnn/saved_model.h5
+└── research/
+    └── paper_abstract.md
+
+The two saved_model.h5 files are lightweight HDF5 exports of the sklearn demo models, not TensorFlow/Keras SavedModel files.

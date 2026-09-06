@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#111}.box{fill:#f7f7f7;stroke:#222;stroke-width:2}.wire{stroke:#333;stroke-width:2;fill:none}</style>
+<text x="500" y="38" text-anchor="middle" font-size="26" font-weight="700">ESP32 Gas &amp; Smoke Detector — Wiring Reference</text>
+<rect class="box" x="390" y="100" width="220" height="390" rx="16"/>
+<text x="500" y="135" text-anchor="middle" font-size="22" font-weight="700">ESP32</text>
+<text x="420" y="175" font-size="16">GPIO 34  ← MQ-2 AOUT</text>
+<text x="420" y="210" font-size="16">GPIO 35  ← MQ-6 AOUT</text>
+<text x="420" y="245" font-size="16">GPIO 4   ← DHT11 DATA</text>
+<text x="420" y="300" font-size="16">GPIO 26  → GREEN LED</text>
+<text x="420" y="335" font-size="16">GPIO 27  → YELLOW LED</text>
+<text x="420" y="370" font-size="16">GPIO 14  → RED LED</text>
+<text x="420" y="405" font-size="16">GPIO 25  → BUZZER</text>
+<text x="420" y="450" font-size="16">GND → common ground</text>
+
+<rect class="box" x="65" y="115" width="190" height="70" rx="12"/><text x="160" y="145" text-anchor="middle" font-size="18" font-weight="700">MQ-2</text><text x="160" y="168" text-anchor="middle" font-size="14">AOUT → GPIO 34</text>
+<rect class="box" x="65" y="225" width="190" height="70" rx="12"/><text x="160" y="255" text-anchor="middle" font-size="18" font-weight="700">MQ-6</text><text x="160" y="278" text-anchor="middle" font-size="14">AOUT → GPIO 35</text>
+<rect class="box" x="65" y="335" width="190" height="70" rx="12"/><text x="160" y="365" text-anchor="middle" font-size="18" font-weight="700">DHT11</text><text x="160" y="388" text-anchor="middle" font-size="14">DATA → GPIO 4</text>
+
+<rect class="box" x="750" y="105" width="180" height="60" rx="12"/><text x="840" y="140" text-anchor="middle" font-size="18">GREEN LED → 26</text>
+<rect class="box" x="750" y="190" width="180" height="60" rx="12"/><text x="840" y="225" text-anchor="middle" font-size="18">YELLOW LED → 27</text>
+<rect class="box" x="750" y="275" width="180" height="60" rx="12"/><text x="840" y="310" text-anchor="middle" font-size="18">RED LED → 14</text>
+<rect class="box" x="750" y="360" width="180" height="60" rx="12"/><text x="840" y="395" text-anchor="middle" font-size="18">BUZZER → 25</text>
+
+<path class="wire" d="M255 150 H390"/><path class="wire" d="M255 260 H390"/><path class="wire" d="M255 370 H390"/>
+<path class="wire" d="M610 130 H750"/><path class="wire" d="M610 215 H750"/><path class="wire" d="M610 300 H750"/><path class="wire" d="M610 390 H750"/>
+<text x="500" y="545" text-anchor="middle" font-size="14">Prototype diagram — add appropriate resistors, power protection and certified safety hardware for real deployment.</text>
+</svg>

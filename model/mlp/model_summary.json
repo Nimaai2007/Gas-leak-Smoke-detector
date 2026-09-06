@@ -1,0 +1,12 @@
+{
+  "name": "mlp",
+  "hidden_layers": [
+    6,
+    4
+  ],
+  "classes": [
+    "Leak",
+    "Safe",
+    "Warning"
+  ]
+}

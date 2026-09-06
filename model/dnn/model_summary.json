@@ -1,0 +1,13 @@
+{
+  "name": "dnn",
+  "hidden_layers": [
+    16,
+    12,
+    8
+  ],
+  "classes": [
+    "Leak",
+    "Safe",
+    "Warning"
+  ]
+}
