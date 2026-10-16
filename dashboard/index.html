@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IoT Gas &amp; Smoke Dashboard</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div>
+            <p class="eyebrow">IoT <span>•</span> GAS &amp; SMOKE MONITORING</p>
+            <h1>Your environment, at a glance</h1>
+            <p class="page-description">Live sensor readings and threshold-based gas detection.</p>
+          </div>
+        </div>
+        <div class="device-state" aria-live="polite">
+          <span id="connection-indicator" class="dot disconnected"></span>
+          <div class="device-copy">
+            <strong id="device-name">ANN-IOT-01</strong>
+            <div id="connection-status">Disconnected</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel class-panel" aria-labelledby="status-heading">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">DETECTOR STATUS</p>
+              <h2 id="status-heading">Gas and smoke status</h2>
+            </div>
+            <span class="header-icon" aria-hidden="true">✳</span>
+          </div>
+          <div id="prediction-badge" class="prediction-badge neutral">WAITING</div>
+          <div class="status-foot">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <div id="prediction-label" class="prediction-label">No recent data</div>
+          </div>
+        </section>
+
+        <section class="panel sensors-panel" aria-labelledby="sensors-heading">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">LIVE TELEMETRY</p>
+              <h2 id="sensors-heading">Sensor readings</h2>
+            </div>
+            <span id="telemetry-label" class="live-label"><span class="live-dot"></span> Live</span>
+          </div>
+          <div class="stats-grid">
+            <div class="metric metric-mint"><span>MQ-2</span><strong id="mq2">--</strong><small>Gas sensor</small></div>
+            <div class="metric metric-blue"><span>MQ-5</span><strong id="mq5">--</strong><small>Gas sensor</small></div>
+            <div class="metric metric-peach"><span>Temperature</span><strong id="temperature">--</strong><small>Ambient</small></div>
+            <div class="metric metric-lilac"><span>Humidity</span><strong id="humidity">--</strong><small>Relative</small></div>
+            <div class="metric metric-yellow"><span>MQ-2 rate</span><strong id="mq2Rate">--</strong><small>Change over time</small></div>
+          </div>
+        </section>
+
+        <section class="panel chart-panel" aria-labelledby="chart-heading">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">MQ-2 SENSOR</p>
+              <h2 id="chart-heading">Live sensor trend</h2>
+            </div>
+            <span class="chart-legend"><span></span> Gas level</span>
+          </div>
+          <canvas id="chart" aria-label="Live MQ-2 sensor trend" role="img"></canvas>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="history-heading">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">ACTIVITY</p>
+              <h2 id="history-heading">Recent readings</h2>
+            </div>
+            <span class="header-icon history-icon" aria-hidden="true">↗</span>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+      </main>
+
+      <footer class="toolbar" aria-label="Device controls">
+        <div class="toolbar-copy">
+          <p class="section-kicker">DEVICE CONNECTION</p>
+          <h2>Manage your device</h2>
+          <p>Connect to your ESP32 to start receiving live readings.</p>
+        </div>
+        <div class="connection-controls">
+          <label for="endpoint">ESP32 endpoint</label>
+          <div class="endpoint-row">
+            <input id="endpoint" type="url" placeholder="http://192.168.4.1" aria-label="ESP32 endpoint" />
+            <button id="connect-button" class="primary">Connect device <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="action-row">
+            <button id="disconnect-button" class="secondary">Disconnect</button>
+            <button id="download-button" class="secondary">Download CSV <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+        <div id="error-box" class="error-box hidden"></div>
+      </footer>
+      <p class="footer-note">Your readings are stored locally on this device.</p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>
