@@ -1,220 +1,140 @@
+# 🔥 IoT-Based ANN Gas Leak & Smoke Detection System
 
-# IoT-Based ANN Gas Leak & Smoke Detection System
+> An IoT-enabled gas leak and smoke detection prototype using **ESP32, MQ-2, MQ-6, DHT11, and Artificial Neural Networks (ANN)**.
 
-An IoT-enabled gas leak and smoke detection system that combines **MQ-2**, **MQ-6**, and **DHT11** sensors with an **ESP32** and Artificial Neural Network (ANN) based classification.
-
-The system analyzes gas concentration, environmental conditions, and the rate of change of the MQ-2 sensor signal to classify the current condition into:
-
-* **Safe**
-* **Warning**
-* **Leak**
-
-Two neural-network architectures are implemented and evaluated:
-
-* **MLP — Multilayer Perceptron**
-* **DNN — Deep Neural Network**
-
-The project combines embedded hardware, sensor data processing, machine learning, and performance evaluation into a single prototype.
+![ESP32](https://img.shields.io/badge/Hardware-ESP32-blue)
+![Python](https://img.shields.io/badge/Python-3.10%2B-yellow)
+![ML](https://img.shields.io/badge/AI-ANN-orange)
+![Models](https://img.shields.io/badge/Models-MLP%20%7C%20DNN-purple)
+![Status](https://img.shields.io/badge/Status-Academic%20Prototype-green)
 
 ---
 
-## Project Overview
+## 📌 Overview
 
-Liquefied Petroleum Gas (LPG) is widely used for cooking and other applications. An unnoticed gas leak can become dangerous when gas accumulates near flames, heat sources, or electrical equipment.
+This project develops an intelligent gas and smoke detection system that combines **multiple sensor measurements** with ANN-based classification.
 
-This project proposes an intelligent detection approach where multiple sensor readings are processed together rather than relying only on a fixed gas-threshold value.
-
-The ESP32 collects sensor measurements and prepares a five-feature input vector:
+Instead of depending only on a fixed gas threshold, the system analyzes:
 
 ```text
-[MQ2, MQ6, Temperature, Humidity, MQ2 Rate of Change]
-
+MQ-2 + MQ-6 + Temperature + Humidity + MQ-2 Rate of Change
 ```
 
-The feature vector is then processed by an ANN classifier to identify the current environmental condition.
+The system classifies the environment into:
 
-### System Flow
+- 🟢 **SAFE**
+- 🟡 **WARNING**
+- 🔴 **LEAK**
 
-```text
-        ┌─────────────┐
-        │    MQ-2     │
-        │ Gas Sensor  │
-        └──────┬──────┘
-               │
-        ┌──────▼──────┐
-        │    MQ-6     │
-        │ Gas Sensor  │
-        └──────┬──────┘
-               │
-        ┌──────▼──────┐
-        │   DHT11     │
-        │ Temp/Humid. │
-        └──────┬──────┘
-               │
-               ▼
-        ┌─────────────┐
-        │    ESP32    │
-        │ Data Layer  │
-        └──────┬──────┘
-               │
-               │ Five Features
-               ▼
-        ┌─────────────┐
-        │ ANN Models  │
-        │             │
-        │  MLP / DNN  │
-        └──────┬──────┘
-               │
-               ▼
-       ┌─────────────────┐
-       │ Classification  │
-       │                 │
-       │ Safe            │
-       │ Warning         │
-       │ Leak            │
-       └─────────────────┘
-               │
-               ▼
-       Local Safety Alert
-       Buzzer / LED / Relay
+Two ANN architectures are implemented and compared:
 
-```
+**MLP (Multilayer Perceptron)** and **DNN (Deep Neural Network)**.
 
 ---
 
-## Key Features
+## 🏗️ System Architecture
 
-* Real-time gas and environmental sensing
-* ESP32-based embedded prototype
-* MQ-2 and MQ-6 gas sensors
-* DHT11 temperature and humidity sensing
-* Five-feature machine-learning input
-* ANN-based environmental classification
-* MLP and DNN model comparison
-* Standardized feature preprocessing
-* Model training and evaluation scripts
-* Confusion-matrix generation
-* Accuracy, precision, recall, and F1-score evaluation
-* Exported lightweight model weights
-* Separate hardware, ML, research, and results components
+```text
+MQ-2 ─┐
+MQ-6 ─┼──> ESP32 ──> Feature Extraction ──> ANN
+DHT11 ┘                                      │
+                                             ▼
+                                  ┌────────────────────┐
+                                  │ SAFE / WARNING /   │
+                                  │       LEAK         │
+                                  └─────────┬──────────┘
+                                            ▼
+                                    LED / Buzzer / Relay
+```
+
+### Input Features
+
+| Feature | Description |
+|---|---|
+| `mq2` | MQ-2 gas/smoke reading |
+| `mq6` | MQ-6 LPG/gas reading |
+| `temperature_c` | Temperature (°C) |
+| `humidity_pct` | Humidity (%) |
+| `mq2_rate` | Rate of change of MQ-2 |
 
 ---
 
-## Hardware Components
+## 🔌 Hardware
 
-The prototype uses the following major components:
+| Component | Purpose |
+|---|---|
+| **ESP32** | Main controller |
+| **MQ-2** | Gas & smoke sensing |
+| **MQ-6** | LPG/gas sensing |
+| **DHT11** | Temperature & humidity |
+| **Buzzer** | Audible alert |
+| **LED** | Visual indication |
+| **Relay** | Optional safety control |
 
-| Component                 | Purpose                                   |
-| ------------------------- | ----------------------------------------- |
-| ESP32                     | Main microcontroller and sensor interface |
-| MQ-2                      | Gas/smoke sensing                         |
-| MQ-6                      | LPG/gas sensing                           |
-| DHT11                     | Temperature and humidity measurement      |
-| Buzzer                    | Local warning indication                  |
-| LED                       | Visual status indication                  |
-| Relay                     | Optional safety-control interface         |
-| Breadboard & jumper wires | Prototype connections                     |
-
-The exact GPIO assignments can be modified in:
-
-```text
-hardware/firmware/firmware.ino
-
-```
-
-A wiring reference is also provided in:
+Circuit:
 
 ```text
 hardware/circuit_diagram.svg
-
 ```
 
----
-
-## Machine Learning Approach
-
-The ML pipeline uses five input features:
-
-| Feature         | Description                        |
-| --------------- | ---------------------------------- |
-| `mq2`           | MQ-2 sensor reading                |
-| `mq6`           | MQ-6 sensor reading                |
-| `temperature_c` | Temperature in °C                  |
-| `humidity_pct`  | Relative humidity percentage       |
-| `mq2_rate`      | Rate of change of the MQ-2 reading |
-
-The target variable contains three classes:
+Firmware:
 
 ```text
-Safe
-Warning
-Leak
+hardware/firmware/firmware.ino
 ```
-
-Before training, the input features are standardized using `StandardScaler`.
-
-The same dataset, features, preprocessing method, class definitions, training/test split, and evaluation process are used for both models to provide a controlled comparison.
 
 ---
 
-## ANN Models
+## 🧠 Machine Learning
+
+The five sensor features are standardized using **StandardScaler** before training.
 
 ### MLP
 
-The MLP model uses two hidden layers:
-
 ```text
-Input
-  ↓
-6 neurons
-  ↓
-4 neurons
-  ↓
-Output
+Input → 6 → 4 → Output
 ```
 
-Configuration:
-
-```text
-Hidden layers: (6, 4)
-Activation: ReLU
-Optimizer/Solver: Adam
-Maximum iterations: 500
-```
+- Hidden layers: `(6, 4)`
+- Activation: ReLU
+- Solver: Adam
+- Maximum iterations: 500
 
 ### DNN
 
-The DNN model uses three hidden layers:
-
 ```text
-Input
-  ↓
-16 neurons
-  ↓
-12 neurons
-  ↓
-8 neurons
-  ↓
-Output
+Input → 16 → 12 → 8 → Output
 ```
 
-Configuration:
+- Hidden layers: `(16, 12, 8)`
+- Activation: ReLU
+- Solver: Adam
+- Maximum iterations: 500
 
-```text
-Hidden layers: (16, 12, 8)
-Activation: ReLU
-Optimizer/Solver: Adam
-Maximum iterations: 500
-```
+Both models use the **same dataset, features, preprocessing, classes, and evaluation procedure**.
 
 ---
 
-## Repository Structure
+## 📊 Results
+
+Current demonstration results using the included dataset:
+
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| **MLP** | 98.33% | 98.41% | 98.33% | 98.33% |
+| **DNN** | **100%** | **100%** | **100%** | **100%** |
+
+> ⚠️ The dataset is **synthetic/demo data**. These results do **not** represent validated real-world detection performance.
+
+For real-world evaluation, the system should be tested using physical sensor data and metrics such as false-alarm rate, missed-detection rate, inference time, memory usage, and robustness.
+
+---
+
+## 📁 Project Structure
 
 ```text
 .
 ├── README.md
-│
 ├── architecture.txt
 │
 ├── docs/
@@ -231,21 +151,12 @@ Maximum iterations: 500
 ├── model/
 │   ├── dataset/
 │   │   └── sample_sensor_data.csv
-│   │
 │   ├── train.py
 │   ├── evaluate.py
 │   ├── predict.py
 │   ├── requirements.txt
-│   │
 │   ├── mlp/
-│   │   ├── saved_model.h5
-│   │   ├── model_meta.npz
-│   │   └── model_summary.json
-│   │
 │   └── dnn/
-│       ├── saved_model.h5
-│       ├── model_meta.npz
-│       └── model_summary.json
 │
 ├── research/
 │   └── paper_abstract.md
@@ -254,344 +165,124 @@ Maximum iterations: 500
     ├── metrics.csv
     ├── feature_definition.csv
     ├── mlp_confusion_matrix.csv
-    ├── dnn_confusion_matrix.csv
-    └── README.md
-
+    └── dnn_confusion_matrix.csv
 ```
 
 ---
 
-## Software Requirements
+## ⚙️ Setup
 
-### Python
+### Install Python Dependencies
 
-Python **3.10 or later** is recommended.
-
-Install the required packages:
+Python **3.10+** is recommended.
 
 ```bash
 python -m pip install -r model/requirements.txt
 ```
 
-The machine-learning pipeline uses libraries including:
+Main libraries:
 
-* NumPy
-* Pandas
-* Scikit-learn
-* H5Py
-
-### Arduino IDE
-
-For the ESP32 firmware:
-
-1. Install Arduino IDE.
-2. Add ESP32 board support.
-3. Open:
 ```text
-hardware/firmware/firmware.ino
+NumPy
+Pandas
+Scikit-learn
+H5Py
 ```
 
-
-4. Select the appropriate ESP32 board.
-5. Select the correct serial port.
-6. Install the required DHT sensor library.
-7. Upload the firmware.
-8. Open Serial Monitor at:
-```text
-115200 baud
-```
-
-
-
----
-
-## Running the Machine Learning Pipeline
-
-From the repository root:
-
-### 1. Install dependencies
-
-```bash
-python -m pip install -r model/requirements.txt
-```
-
-### 2. Train the models
+### Train Models
 
 ```bash
 python model/train.py
 ```
 
-The training script creates model artifacts under:
-
-```text
-model/mlp/
-model/dnn/
-```
-
-and generates feature information under:
-
-```text
-results/
-```
-
-### 3. Evaluate the models
+### Evaluate Models
 
 ```bash
 python model/evaluate.py
 ```
 
-The evaluation script calculates:
+Generates accuracy, precision, recall, F1-score and confusion matrices.
 
-* Accuracy
-* Precision
-* Recall
-* F1-score
-
-It also generates confusion matrices for both models.
-
-### 4. Run a prediction
-
-Example:
+### Run Prediction
 
 ```bash
 python model/predict.py --mq2 700 --mq6 500 --temperature 28 --humidity 55 --mq2-rate 10 --model dnn
 ```
 
-The available models are:
+Available models:
 
 ```text
 mlp
 dnn
 ```
 
-If no model is specified, the prediction script uses the DNN model by default.
-
 ---
 
-## Model Evaluation
+## 📡 ESP32 Setup
 
-The repository currently contains demonstration results generated using the included dataset.
-
-| Model | Accuracy | Precision | Recall  | F1-Score |
-| ----- | -------- | --------- | ------- | -------- |
-| MLP   | 98.33%   | 98.41%    | 98.33%  | 98.33%   |
-| DNN   | 100.00%  | 100.00%   | 100.00% | 100.00%  |
-
-### Important
-
-These results **must not be interpreted as real-world hardware performance**.
-
-The included dataset is a **synthetic demonstration dataset** intended to demonstrate the complete ML pipeline. Real sensor measurements should be collected from the physical prototype and used for a scientifically valid evaluation.
-
-In particular, real experiments should evaluate:
-
-* Accuracy
-* Precision
-* Recall
-* F1-score
-* False-alarm rate
-* Missed-detection rate
-* Training time
-* Inference time
-* Model size
-* Robustness under changing environmental conditions
-
----
-
-## Model Export
-
-The trained models are exported into lightweight HDF5 files:
+1. Install Arduino IDE.
+2. Add ESP32 board support.
+3. Open:
 
 ```text
-model/mlp/saved_model.h5
-model/dnn/saved_model.h5
+hardware/firmware/firmware.ino
 ```
 
-These files contain exported model weights and preprocessing information.
-
-They are **not TensorFlow/Keras SavedModel files**. The `.h5` extension is used as a container for the exported scikit-learn model parameters.
-
-This approach keeps the model representation lightweight and allows the trained parameters to be inspected or reconstructed for further deployment work.
+4. Select the ESP32 board and serial port.
+5. Install the required DHT library.
+6. Upload the firmware.
+7. Open Serial Monitor at **115200 baud**.
 
 ---
 
-## Hardware and Software Architecture
+## 🔬 Research Focus
 
-The project is divided into independent layers.
+The project investigates whether **multi-sensor ANN classification** can provide a more intelligent detection approach than single-sensor threshold methods.
 
-### Sensor Layer
+Key research areas:
 
-Collects:
-
-```text
-MQ-2
-MQ-6
-DHT11
-```
-
-### Embedded Layer
-
-The ESP32 acts as the central controller and sensor data interface.
-
-### Feature Layer
-
-The raw measurements are converted into the five-feature vector:
-
-```text
-MQ2
-MQ6
-Temperature
-Humidity
-MQ2 Rate of Change
-```
-
-### Machine Learning Layer
-
-Two ANN architectures are evaluated:
-
-```text
-MLP
-DNN
-```
-
-### Decision Layer
-
-The model produces one of three classifications:
-
-```text
-SAFE
-WARNING
-LEAK
-```
-
-### Alert Layer
-
-The embedded prototype can provide local safety indications through components such as:
-
-```text
-LED
-Buzzer
-Relay
-```
+- Multi-sensor data fusion
+- MQ-2 signal trend analysis
+- ANN-based classification
+- MLP vs DNN comparison
+- Embedded IoT integration
+- Real-time safety alerts
 
 ---
 
-## Research Objective
+## 🚀 Future Work
 
-The primary objective of this project is to investigate whether combining multiple sensor measurements with ANN-based classification can provide a more intelligent approach to gas-leak and abnormal-condition detection than relying solely on a single fixed sensor threshold.
-
-The project also provides a controlled comparison between a shallow MLP and a deeper DNN architecture using the same input features and classification task.
-
----
-
-## Limitations
-
-This repository currently represents a prototype and research-oriented implementation.
-
-Important limitations include:
-
-1. The included dataset is synthetic/demo data.
-2. The current ML results do not represent validated physical-world performance.
-3. MQ-series sensors require appropriate calibration and environmental consideration.
-4. Sensor readings can vary with temperature, humidity, sensor aging, and other environmental factors.
-5. The current Python model pipeline and ESP32 firmware are maintained as separate components.
-6. Further work is required for production-grade embedded inference.
-7. Safety-critical deployment requires extensive physical testing and validation.
-
-This project should therefore be treated as an **academic prototype**, not as a certified safety device.
+- Collect real-world sensor datasets
+- Sensor calibration and noise filtering
+- Real-time ANN inference on ESP32
+- TensorFlow Lite Micro deployment
+- Model quantization and optimization
+- IoT/cloud monitoring dashboard
+- Mobile alert notifications
+- Sensor-failure detection
+- Cross-validation and hyperparameter tuning
+- Controlled LPG/smoke experiments
+- Long-duration environmental testing
 
 ---
 
-## Future Improvements
+## ⚠️ Limitations & Safety
 
-Possible future development includes:
+This is an **academic research prototype**, not a certified safety device.
 
-* Collecting a large real-world sensor dataset
-* Sensor calibration and noise filtering
-* Real-time ANN inference directly on ESP32
-* TensorFlow Lite Micro or another embedded inference framework
-* Continuous sensor streaming
-* IoT/cloud monitoring
-* Mobile or web dashboard
-* Automatic alert notifications
-* Sensor-failure detection
-* More robust anomaly detection
-* Cross-validation and hyperparameter optimization
-* Model quantization
-* Memory and inference-time optimization
-* Long-duration environmental testing
-* Testing under controlled LPG/smoke conditions
-* Comparison with conventional threshold-based detection
+MQ-series sensors require calibration and can be affected by temperature, humidity, aging, and environmental conditions. The current ML results are based on synthetic data.
+
+Do **not** rely on this project as the sole protection against LPG leakage, fire, smoke, or other hazardous conditions. Real-world deployment requires certified safety equipment and professional validation.
 
 ---
 
-## Research Documentation
+## 👨‍💻 Author
 
-Additional project documentation is available in:
+**Nimaai**  
+Academic / Student Research Project
 
-```text
-docs/
-```
+### Status
 
-The research abstract is available in:
+🟢 **Academic Prototype / Research Implementation**
 
-```text
-research/paper_abstract.md
-```
-
-The hardware documentation is available in:
-
-```text
-hardware/README.md
-```
-
----
-
-## Disclaimer
-
-This project is developed for **academic, educational, and research purposes**.
-
-Gas and fire detection are safety-critical applications. The prototype and machine-learning models in this repository have not been certified for real-world safety deployment.
-
-Do not rely on this project as the sole protection against LPG leakage, fire, smoke, or other hazardous conditions. Any real-world deployment should use appropriately certified safety equipment and undergo professional testing and validation.
-
----
-
-## License
-
-This project does not currently specify an open-source license.
-
-If this repository is intended for public reuse, an appropriate license such as MIT, Apache-2.0, or another license should be added.
-
----
-
-## Author
-
-**Nimaai**
-
-Academic / Student Project
-
----
-
-## Project Status
-
-**Status: Academic Prototype / Research Implementation**
-
-The current repository provides the complete initial pipeline from:
-
-```text
-Sensor Concept
-      ↓
-ESP32 Hardware
-      ↓
-Feature Extraction
-      ↓
-ANN Training
-      ↓
-MLP vs DNN Evaluation
-      ↓
-Prediction
-      ↓
-Safety Classification
-```
-
+**ESP32 → Sensors → Feature Extraction → ANN → Classification → Safety Alert**
